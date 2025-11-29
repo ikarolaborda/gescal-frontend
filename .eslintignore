@@ -1,0 +1,26 @@
+# Build outputs
+node_modules/
+dist/
+.output/
+.nuxt/
+coverage/
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Generated files
+.nitro/
+.cache/
+
+# Environment files
+.env
+.env.*
+
+# Editor directories
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

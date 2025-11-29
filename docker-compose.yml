@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: gescal-frontend
+    ports:
+      - '3000:3000'
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.nuxt
+    environment:
+      - NUXT_PUBLIC_API_BASE=http://host.docker.internal:8000/api/v1
+      - NUXT_PUBLIC_APP_NAME=GESCAL
+    networks:
+      - gescal-network
+
+networks:
+  gescal-network:
+    external: true
