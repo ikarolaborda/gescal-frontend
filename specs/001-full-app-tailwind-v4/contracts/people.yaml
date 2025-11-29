@@ -1,0 +1,220 @@
+openapi: 3.0.3
+info:
+  title: GESCAL API - People Management
+  description: CRUD operations for managing people (individuals)
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8000/api/v1
+
+paths:
+  /people:
+    get:
+      summary: List People
+      description: Get paginated list of people with optional filters
+      operationId: listPeople
+      tags: [People]
+      security: [{bearerAuth: []}]
+      parameters:
+        - name: page[number]
+          in: query
+          schema: {type: integer, default: 1}
+        - name: page[size]
+          in: query
+          schema: {type: integer, default: 25}
+        - name: filter[name]
+          in: query
+          schema: {type: string}
+        - name: filter[cpf]
+          in: query
+          schema: {type: string}
+        - name: filter[status]
+          in: query
+          schema: {type: string, enum: [active, inactive]}
+        - name: filter[search]
+          in: query
+          description: Search across name, CPF, RG
+          schema: {type: string}
+        - name: include
+          in: query
+          description: Include relationships (e.g., "family")
+          schema: {type: string}
+      responses:
+        '200':
+          description: People list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/Person'}
+                  meta: {$ref: '#/components/schemas/PaginationMeta'}
+                  links: {$ref: '#/components/schemas/PaginationLinks'}
+
+    post:
+      summary: Create Person
+      operationId: createPerson
+      tags: [People]
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [type, attributes]
+                  properties:
+                    type: {type: string, example: people}
+                    attributes:
+                      type: object
+                      required: [name, cpf, birth_date, gender]
+                      properties:
+                        name: {type: string}
+                        cpf: {type: string, pattern: '^\d{3}\.\d{3}\.\d{3}-\d{2}$'}
+                        rg: {type: string}
+                        birth_date: {type: string, format: date}
+                        gender: {type: string, enum: [male, female, other, not_informed]}
+                        email: {type: string, format: email}
+                        phone: {type: string}
+                        address:
+                          type: object
+                          properties:
+                            street: {type: string}
+                            number: {type: string}
+                            complement: {type: string}
+                            neighborhood: {type: string}
+                            city: {type: string}
+                            state: {type: string}
+                            zip_code: {type: string}
+      responses:
+        '201':
+          description: Person created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/Person'}
+
+  /people/{id}:
+    get:
+      summary: Get Person
+      operationId: getPerson
+      tags: [People]
+      security: [{bearerAuth: []}]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+        - name: include
+          in: query
+          schema: {type: string}
+      responses:
+        '200':
+          description: Person details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/Person'}
+
+    patch:
+      summary: Update Person
+      operationId: updatePerson
+      tags: [People]
+      security: [{bearerAuth: []}]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type: {type: string, example: people}
+                    id: {type: string}
+                    attributes: {type: object}
+      responses:
+        '200':
+          description: Person updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/Person'}
+
+    delete:
+      summary: Delete Person (soft delete)
+      operationId: deletePerson
+      tags: [People]
+      security: [{bearerAuth: []}]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '204':
+          description: Person deleted
+
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+
+  schemas:
+    Person:
+      type: object
+      properties:
+        type: {type: string, example: people}
+        id: {type: string, format: uuid}
+        attributes:
+          type: object
+          properties:
+            cpf: {type: string}
+            rg: {type: string}
+            name: {type: string}
+            birth_date: {type: string, format: date}
+            gender: {type: string}
+            email: {type: string}
+            phone: {type: string}
+            address: {type: object}
+            status: {type: string}
+            created_at: {type: string, format: date-time}
+            updated_at: {type: string, format: date-time}
+        relationships:
+          type: object
+          properties:
+            family:
+              type: object
+              properties:
+                data: {type: object, properties: {type: {type: string}, id: {type: string}}}
+
+    PaginationMeta:
+      type: object
+      properties:
+        total: {type: integer}
+        page: {type: object, properties: {current: {type: integer}, size: {type: integer}, total: {type: integer}}}
+
+    PaginationLinks:
+      type: object
+      properties:
+        self: {type: string}
+        first: {type: string}
+        last: {type: string}
+        prev: {type: string}
+        next: {type: string}
