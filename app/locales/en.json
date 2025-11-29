@@ -1,0 +1,138 @@
+{
+  "common": {
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "create": "Create",
+      "search": "Search",
+      "filter": "Filter",
+      "reset": "Reset",
+      "confirm": "Confirm",
+      "back": "Back",
+      "next": "Next",
+      "submit": "Submit",
+      "close": "Close"
+    },
+    "labels": {
+      "yes": "Yes",
+      "no": "No",
+      "loading": "Loading...",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "pending": "Pending",
+      "approved": "Approved",
+      "denied": "Denied",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    }
+  },
+  "errors": {
+    "required": "Required field",
+    "invalid_email": "Invalid email",
+    "invalid_cpf": "Invalid CPF",
+    "min_length": "Minimum {min} characters",
+    "max_length": "Maximum {max} characters",
+    "generic": "An error occurred. Please try again.",
+    "network": "Connection error. Check your internet.",
+    "unauthorized": "Unauthorized. Please log in again.",
+    "forbidden": "You don't have permission to access this resource.",
+    "not_found": "Resource not found.",
+    "server_error": "Server error. Please try again later."
+  },
+  "validation": {
+    "cpf_invalid": "Invalid CPF",
+    "phone_invalid": "Invalid phone number",
+    "cep_invalid": "Invalid ZIP code",
+    "date_invalid": "Invalid date",
+    "date_future": "Date cannot be in the future",
+    "min_age": "Minimum age of {age} years"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in to GESCAL",
+      "subtitle": "Enter your credentials to access the system",
+      "email": "Email",
+      "email_placeholder": "your@email.com",
+      "password": "Password",
+      "password_placeholder": "Enter your password",
+      "submit": "Sign In",
+      "forgot_password": "Forgot your password?",
+      "no_account": "Don't have an account?",
+      "register_link": "Sign up",
+      "error_generic": "Invalid credentials. Check your email and password."
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Fill in the details to create your account",
+      "name": "Full Name",
+      "name_placeholder": "John Doe",
+      "email": "Email",
+      "email_placeholder": "your@email.com",
+      "password": "Password",
+      "password_placeholder": "Minimum 8 characters",
+      "password_confirmation": "Confirm Password",
+      "password_confirmation_placeholder": "Enter password again",
+      "password_mismatch": "Passwords do not match",
+      "submit": "Create Account",
+      "have_account": "Already have an account?",
+      "login_link": "Sign in here",
+      "error_generic": "Error creating account. Please try again."
+    },
+    "forgot_password": {
+      "title": "Recover Password",
+      "subtitle": "Enter your email to receive recovery instructions",
+      "email": "Email",
+      "email_placeholder": "your@email.com",
+      "submit": "Send Instructions",
+      "back_to_login": "Back to login",
+      "success": "If the email is registered, you will receive instructions to reset your password."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome to GESCAL",
+    "stats": {
+      "people": "Registered People",
+      "families": "Registered Families",
+      "benefits": "Active Benefits",
+      "visits": "Visits This Month"
+    },
+    "activities": {
+      "title": "Recent Activities",
+      "empty": "No recent activities",
+      "just_now": "Just now",
+      "hours_ago": "{hours}h ago",
+      "days_ago": "{days}d ago"
+    },
+    "actions": {
+      "title": "Quick Actions",
+      "register_person": {
+        "title": "Register Person",
+        "description": "Add new person to system"
+      },
+      "create_family": {
+        "title": "Create Family",
+        "description": "Register new family"
+      },
+      "enroll_benefit": {
+        "title": "Enroll Benefit",
+        "description": "Enroll person in benefit"
+      },
+      "schedule_visit": {
+        "title": "Schedule Visit",
+        "description": "Schedule new home visit"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "common": {
+    "actions": {
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "create": "Criar",
+      "search": "Buscar",
+      "filter": "Filtrar",
+      "reset": "Resetar",
+      "confirm": "Confirmar",
+      "back": "Voltar",
+      "next": "Próximo",
+      "submit": "Enviar",
+      "close": "Fechar"
+    },
+    "labels": {
+      "yes": "Sim",
+      "no": "Não",
+      "loading": "Carregando...",
+      "name": "Nome",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "address": "Endereço",
+      "status": "Status",
+      "date": "Data",
+      "actions": "Ações"
+    },
+    "status": {
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "pending": "Pendente",
+      "approved": "Aprovado",
+      "denied": "Negado",
+      "completed": "Concluído",
+      "cancelled": "Cancelado"
+    }
+  },
+  "errors": {
+    "required": "Campo obrigatório",
+    "invalid_email": "E-mail inválido",
+    "invalid_cpf": "CPF inválido",
+    "min_length": "Mínimo de {min} caracteres",
+    "max_length": "Máximo de {max} caracteres",
+    "generic": "Ocorreu um erro. Tente novamente.",
+    "network": "Erro de conexão. Verifique sua internet.",
+    "unauthorized": "Não autorizado. Faça login novamente.",
+    "forbidden": "Você não tem permissão para acessar este recurso.",
+    "not_found": "Recurso não encontrado.",
+    "server_error": "Erro no servidor. Tente novamente mais tarde."
+  },
+  "validation": {
+    "cpf_invalid": "CPF inválido",
+    "phone_invalid": "Telefone inválido",
+    "cep_invalid": "CEP inválido",
+    "date_invalid": "Data inválida",
+    "date_future": "A data não pode estar no futuro",
+    "min_age": "Idade mínima de {age} anos"
+  },
+  "auth": {
+    "login": {
+      "title": "Entrar no GESCAL",
+      "subtitle": "Entre com suas credenciais para acessar o sistema",
+      "email": "E-mail",
+      "email_placeholder": "seu@email.com",
+      "password": "Senha",
+      "password_placeholder": "Digite sua senha",
+      "submit": "Entrar",
+      "forgot_password": "Esqueceu sua senha?",
+      "no_account": "Não tem uma conta?",
+      "register_link": "Cadastre-se",
+      "error_generic": "Credenciais inválidas. Verifique seu e-mail e senha."
+    },
+    "register": {
+      "title": "Criar Conta",
+      "subtitle": "Preencha os dados para criar sua conta",
+      "name": "Nome Completo",
+      "name_placeholder": "João Silva",
+      "email": "E-mail",
+      "email_placeholder": "seu@email.com",
+      "password": "Senha",
+      "password_placeholder": "Mínimo de 8 caracteres",
+      "password_confirmation": "Confirmar Senha",
+      "password_confirmation_placeholder": "Digite a senha novamente",
+      "password_mismatch": "As senhas não coincidem",
+      "submit": "Criar Conta",
+      "have_account": "Já tem uma conta?",
+      "login_link": "Entre aqui",
+      "error_generic": "Erro ao criar conta. Tente novamente."
+    },
+    "forgot_password": {
+      "title": "Recuperar Senha",
+      "subtitle": "Digite seu e-mail para receber instruções de recuperação",
+      "email": "E-mail",
+      "email_placeholder": "seu@email.com",
+      "submit": "Enviar Instruções",
+      "back_to_login": "Voltar para login",
+      "success": "Se o e-mail estiver cadastrado, você receberá instruções para redefinir sua senha."
+    }
+  },
+  "dashboard": {
+    "title": "Painel de Controle",
+    "welcome": "Bem-vindo ao GESCAL",
+    "stats": {
+      "people": "Pessoas Cadastradas",
+      "families": "Famílias Registradas",
+      "benefits": "Benefícios Ativos",
+      "visits": "Visitas Este Mês"
+    },
+    "activities": {
+      "title": "Atividades Recentes",
+      "empty": "Nenhuma atividade recente",
+      "just_now": "Agora mesmo",
+      "hours_ago": "{hours}h atrás",
+      "days_ago": "{days}d atrás"
+    },
+    "actions": {
+      "title": "Ações Rápidas",
+      "register_person": {
+        "title": "Cadastrar Pessoa",
+        "description": "Adicionar nova pessoa ao sistema"
+      },
+      "create_family": {
+        "title": "Criar Família",
+        "description": "Registrar nova família"
+      },
+      "enroll_benefit": {
+        "title": "Cadastrar Benefício",
+        "description": "Matricular pessoa em benefício"
+      },
+      "schedule_visit": {
+        "title": "Agendar Visita",
+        "description": "Agendar nova visita domiciliar"
+      }
+    }
+  }
+}
